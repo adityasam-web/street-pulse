@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreetPulse – Smart Street Problem Reporter</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>📍 StreetPulse</h1>
+  <p>Smart Street Problem Reporter</p>
+</header>
+
+<main>
+  <section id="left">
+    <div id="map"></div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <aside id="right">
+    <form id="reportForm">
+      <h2>Report a problem</h2>
+      <label>Title
+        <input id="title" required maxlength="80" placeholder="e.g. Large pothole near bus stop">
+      </label>
+      <label>Category
+        <select id="category" required>
+          <option>Pothole</option>
+          <option>Garbage</option>
+          <option>Streetlight</option>
+          <option>Water Leakage</option>
+          <option>Drainage</option>
+          <option>Illegal Parking</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Severity
+        <select id="severity">
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="High">High</option>
+        </select>
+      </label>
+      <label>Description
+        <textarea id="description" rows="3" placeholder="Add details (optional)"></textarea>
+      </label>
+      <label>Photo (optional)
+        <input type="file" id="photo" accept="image/*">
+      </label>
+      <p class="hint" id="locHint">Click the map or use “My location” to set the spot.</p>
+      <div class="row">
+        <button type="button" id="locBtn" class="secondary">My location</button>
+        <button type="submit">Submit report</button>
+      </div>
+    </form>
+
+    <div class="filters">
+      <h2>Reports</h2>
+      <div class="row">
+        <select id="fCategory"><option value="">All categories</option></select>
+        <select id="fStatus">
+          <option value="">All statuses</option>
+          <option>Open</option><option>In Progress</option><option>Resolved</option>
+        </select>
+      </div>
+      <div class="row">
+        <button id="exportBtn" class="secondary" type="button">Export JSON</button>
+        <button id="clearBtn" class="danger" type="button">Clear all</button>
+      </div>
+    </div>
+    <ul id="list"></ul>
+  </aside>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
